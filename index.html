@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>11 වසර මුළු පොතම එක දවසින්</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Yaldevi:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+<style>
+/* Layout: sticky slim bar, hero with chapter index, one chapter panel at a time. Answers stay hidden until tapped, like the red ink on the paper original. */
+:root{
+  --bg:#f3f5fc; --surface:#ffffff; --surface-2:#eaeefa; --ink:#161b3a; --muted:#565d86; --line:#d9deef;
+  --brand:#3846c8; --on-brand:#ffffff; --sun:#ffb703; --sun-soft:#fff1c9; --on-sun:#3a2600;
+  --ans:#c0262d; --ans-bg:#fdeaea;
+  --tip:#0c7f5f; --tip-bg:#ddf4ea;
+  --exp:#8f5400; --exp-bg:#fff0cf;
+  --ok:#0c7f5f; --ok-bg:#ddf4ea; --bad:#c0262d; --bad-bg:#fdeaea;
+  --f-head:'Gemunu Libre','Noto Sans Sinhala','Iskoola Pota',sans-serif;
+  --f-body:'Yaldevi','Noto Sans Sinhala','Iskoola Pota','Nirmala UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1124; --surface:#171b37; --surface-2:#21264a; --ink:#e8eafb; --muted:#a2a8d2; --line:#2c3262;
+    --brand:#8f9aff; --on-brand:#0e1124; --sun:#ffc533; --sun-soft:#3b2f10; --on-sun:#ffe9a8;
+    --ans:#ff8e88; --ans-bg:#3a1c29;
+    --tip:#5ddab4; --tip-bg:#11362e;
+    --exp:#ffc861; --exp-bg:#3a2e10;
+    --ok:#5ddab4; --ok-bg:#11362e; --bad:#ff8e88; --bad-bg:#3a1c29;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1124; --surface:#171b37; --surface-2:#21264a; --ink:#e8eafb; --muted:#a2a8d2; --line:#2c3262;
+  --brand:#8f9aff; --on-brand:#0e1124; --sun:#ffc533; --sun-soft:#3b2f10; --on-sun:#ffe9a8;
+  --ans:#ff8e88; --ans-bg:#3a1c29;
+  --tip:#5ddab4; --tip-bg:#11362e;
+  --exp:#ffc861; --exp-bg:#3a2e10;
+  --ok:#5ddab4; --ok-bg:#11362e; --bad:#ff8e88; --bad-bg:#3a1c29;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 48px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) ;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{font-family:var(--f-head);font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--on-sun);font-family:var(--f-body);font-size:.95rem;flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 14px;font-size:.88rem;line-height:1.6}
+.btn:hover{border-color:var(--brand)}
+.btn[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+
+
+/* credit + watermark */
+.bn{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.bn small{font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.05em}
+.ctag{margin-left:10px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.03em}
+.by strong{color:var(--brand)}
+.credit{margin-top:56px;padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.credit b{font-size:1.15rem;font-family:var(--f-head);font-weight:800}
+.credit span{color:var(--muted);font-size:.9rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;padding-block:44px 28px;align-items:start}
+.eyebrow{display:inline-block;font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--brand);margin-bottom:6px}
+h1{font-family:var(--f-head);font-weight:800;font-size:clamp(2.4rem,6.6vw,3.9rem);line-height:1.45;margin:0 0 14px;text-wrap:balance}
+h1 mark{display:inline-block;background:linear-gradient(135deg,var(--brand),#8a63ff);color:var(--on-brand);border-radius:.32em;padding:0 .28em;line-height:1.35;margin-right:.08em}
+.by{color:var(--muted);margin:0 0 22px}
+.by strong{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem;color:var(--muted)}
+.how{margin:0 0 14px;max-width:46ch;color:var(--muted)}
+.idx{display:grid;gap:10px}
+.idx a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.idx a:hover{border-color:var(--brand)}
+.idx .g{grid-row:span 2;font-family:var(--f-head);font-weight:800;font-size:2rem;line-height:1;color:var(--brand);min-width:2ch;text-align:center}
+.idx .t{font-weight:600;line-height:1.5}
+.idx .c{font-size:.84rem;color:var(--muted)}
+.idx .soon{opacity:.8}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-block:8px 0;border-bottom:2px solid var(--line)}
+.tab{border:0;background:none;padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.chead{padding-block:28px 6px}
+.grade{display:inline-block;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:.82rem;letter-spacing:.08em;padding:2px 12px;border-radius:6px;margin-bottom:8px}
+h2{font-family:var(--f-head);font-weight:800;font-size:clamp(1.7rem,4.6vw,2.5rem);line-height:1.3;margin:0 0 6px;text-wrap:balance}
+.chips-nav{display:flex;gap:8px;overflow-x:auto;padding-block:10px 14px;scrollbar-width:thin}
+.chips-nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:.9rem}
+.chips-nav a:hover{border-color:var(--brand);color:var(--brand)}
+
+/* sections */
+.sec{padding-top:26px}
+.sec>h3{font-family:var(--f-head);font-weight:800;font-size:1.55rem;margin:0 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;text-wrap:balance}
+.sec>h3 .score{font-family:var(--f-body);font-size:.84rem;font-weight:600;background:var(--sun-soft);color:var(--exp);padding:1px 12px;border-radius:999px}
+.stack{display:grid;gap:12px}
+
+.phase{background:var(--brand);color:var(--on-brand);border-radius:14px;padding:18px 22px;margin-block:10px 4px}
+.phase h4{font-family:var(--f-head);font-size:1.45rem;margin:0;line-height:1.4}
+.phase p{margin:2px 0 0;opacity:.92;font-size:.92rem}
+.sub{font-family:var(--f-head);font-weight:800;font-size:1.2rem;margin:18px 0 0;display:flex;align-items:center;gap:10px}
+.sub::before{content:"";width:26px;height:10px;background:var(--sun);clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%);flex:none}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.qa .q{display:flex;gap:12px;align-items:flex-start}
+.qa .no{flex:none;min-width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--brand);font-weight:700;font-size:.82rem;padding-inline:4px;line-height:1}
+.qa h4{margin:0;font-weight:500;font-size:1rem;min-width:0;line-height:1.7;overflow-wrap:anywhere}
+.rev{margin:12px 0 0 calc(2.2em + 12px);border:0;color:var(--on-brand);background:var(--brand);border-radius:999px;padding:3px 18px;font-size:.86rem;font-weight:600;box-shadow:0 2px 0 color-mix(in srgb,var(--brand) 60%,#000);transition:filter .15s,transform .1s}
+.rev:hover{filter:brightness(1.1)}
+.rev:active{transform:translateY(1px);box-shadow:none}
+.ans{display:none;margin:12px 0 0 calc(2.2em + 12px)}
+.qa.open .ans,body.all .qa .ans{display:block}
+.qa.open .rev,body.all .qa .rev{display:none}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li,.lines li{display:flex;align-items:center;gap:10px;background:var(--ans-bg);color:var(--ans);font-weight:600;border-radius:999px;padding:3px 16px 3px 12px;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ans) 28%,transparent);animation:rise .35s both}
+.chips li::before,.lines li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ans);flex:none}
+.chips li:nth-child(2),.lines li:nth-child(2){animation-delay:.06s}
+.chips li:nth-child(3),.lines li:nth-child(3){animation-delay:.12s}
+.chips li:nth-child(n+4),.lines li:nth-child(n+4){animation-delay:.18s}
+.lines{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lines li{border-radius:14px;padding:6px 16px 6px 12px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.tip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tag{background:var(--tip-bg);color:var(--tip);font-size:.78rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:0 10px}
+.exp{background:var(--exp-bg);color:var(--exp);font-weight:600;border-radius:10px;padding:2px 12px;overflow-wrap:anywhere}
+.note{color:var(--tip);font-size:.88rem;font-weight:600;margin-top:8px}
+
+.tblwrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:separate;border-spacing:0 8px;width:100%}
+th{padding:2px 16px 0;text-align:left;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--brand);background:none}
+td{padding:11px 16px;background:var(--surface-2);vertical-align:middle;line-height:1.6;transition:background .15s}
+td:first-child{border-radius:14px 0 0 14px;font-weight:600}
+td:last-child{border-radius:0 14px 14px 0}
+tr:hover td{background:color-mix(in srgb,var(--brand) 10%,var(--surface-2))}
+@media (max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{background:var(--surface-2);border-radius:14px;padding:6px 0;margin-bottom:10px}
+  td,td:first-child,td:last-child{background:none!important;border-radius:0;padding:6px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  td[data-label]:not([data-label=""])::before{content:attr(data-label);flex:0 0 6.5em;font-size:.78rem;font-weight:700;color:var(--brand)}
+}
+.cellbtn{border:0;background:var(--ans-bg);color:var(--ans);font-weight:600;border-radius:999px;padding:1px 14px;text-align:left;transition:filter .2s;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ans) 28%,transparent)}
+.cellbtn:not(.on){filter:blur(6px)}
+body.all .cellbtn,.card.open .cellbtn{filter:none}
+.multi{display:flex;flex-wrap:wrap;gap:6px}
+.essay .sl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
+.essay .sl li b{font-size:.95rem}
+.essay .ft{display:block;color:var(--muted);font-style:normal;font-size:.9rem;margin-top:4px}
+.cellnote{display:block;color:var(--tip);font-size:.82rem;font-weight:600}
+.tools-row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.tools-row .qt{margin:0;font-weight:500;min-width:0;flex:1 1 240px}
+.mini{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:0 12px;font-size:.82rem}
+
+.info{border-left:4px solid var(--sun);background:var(--surface);border-radius:0 14px 14px 0;padding:14px 18px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.info h4{margin:0 0 6px;font-weight:700}
+.info ul{margin:0;padding-left:1.2em}
+.info li{margin-block:2px}
+.info p{margin:0}
+
+
+/* data bars */
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar-row .n{font-weight:500}
+.track{background:var(--surface-2);border-radius:999px;height:16px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--sun));border-radius:999px;min-width:6px}
+.bar-row .v{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ans);min-width:9ch;text-align:right}
+.cap{font-size:.84rem;color:var(--muted);margin:8px 0 0}
+.tl{list-style:none;margin:12px 0 0;padding:0 0 0 22px;border-left:3px solid var(--line);display:grid;gap:14px}
+.tl li{position:relative;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tl li::before{content:"";position:absolute;left:-30px;top:.65em;width:13px;height:13px;border-radius:50%;background:var(--sun);border:3px solid var(--bg)}
+.tl .y{font-weight:700;color:var(--ans);font-variant-numeric:tabular-nums;min-width:8.5ch}
+
+/* mcq */
+.mcq .opts{display:grid;gap:8px;margin:12px 0 0 calc(2.2em + 12px);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opt{display:flex;gap:12px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;line-height:1.55;align-items:center;min-width:0;transition:transform .15s,border-color .15s,box-shadow .15s,opacity .2s}
+.opt i{font-style:normal;font-weight:700;color:var(--brand);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-size:.85rem;line-height:1}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.mcq.done .opt{cursor:default}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)!important;color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)!important;color:var(--bad)}
+.opt.right i{background:var(--ok);color:var(--surface);font-size:0}
+.opt.right i::after{content:"✓";font-size:.95rem}
+.opt.wrong i{background:var(--bad);color:var(--surface);font-size:0}
+.opt.wrong i::after{content:"✕";font-size:.85rem}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)}
+.verdict.no{color:var(--bad)}
+.meter{flex:1 1 120px;max-width:220px;height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);border-radius:999px;transition:width .35s}
+.mcq .extra{margin:10px 0 0 calc(2.2em + 12px);display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:.95rem;color:var(--muted)}
+.mcq .extra div{min-width:0;overflow-wrap:anywhere}
+.fb{margin:10px 0 0 calc(2.2em + 12px);font-size:.9rem;display:none}
+.mcq.done .fb{display:block}
+.fb .tip{margin-top:6px}
+
+.essay ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.essay li{display:flex;gap:12px;min-width:0}
+.essay li b{flex:none;min-width:2.4ch;color:var(--brand);font-family:var(--f-head);font-size:1.1rem}
+.essay li span{min-width:0;overflow-wrap:anywhere}
+.soon-card{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted);text-align:center;margin-top:28px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+  .rev,.ans,.mcq .opts,.mcq .extra,.fb{margin-left:0}
+  .bar-row{grid-template-columns:minmax(0,1fr) auto}
+  .bar-row .track{grid-column:1/-1;order:3}
+  .brand span{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cellbtn,.opt,.meter i,.rev{transition:none}.chips li,.lines li{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <div class="brand"><b>11</b><span class="bn">11 වසර මුළු පොතම<small>Created by Mesandu Methmal</small></span></div>
+  <div class="tools">
+    <button class="btn" id="allBtn" aria-pressed="false" type="button">සියලු පිළිතුරු පෙන්වන්න</button>
+    <button class="btn" id="themeBtn" type="button" aria-label="Light හෝ dark මාරු කරන්න">අඳුරු / ආලෝක</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">ශ්‍රේණිය 11 · ඉතිහාසය</span>
+      <h1><mark>11 වසර</mark> මුළු පොතම එක දවසින්</h1>
+      <p class="by">Resources by <strong>Shehan Bandara</strong> · ශෙහාන් බණ්ඩාර<br>Created by <strong>Mesandu Methmal</strong></p>
+      <p class="how">ප්‍රශ්නය කියවලා, පිළිතුර ඔබ හිතට ගෙන, ඊට පස්සේ පිළිතුර බලන්න. බහුවරණ ප්‍රශ්න ඔබම උත්සාහ කරන්න.</p>
+      <div class="legend">
+        <span class="chips"><li style="background:var(--ans-bg);color:var(--ans);font-weight:600;border-radius:10px;padding:0 12px;list-style:none">පිළිතුර</li></span>
+        <span class="tag">කෙටි ක්‍රමය</span>
+        <span class="exp" style="padding:0 12px">මතක තබාගන්න</span>
+      </div>
+    </div>
+    <nav class="idx" id="idx" aria-label="පරිච්ඡේද"></nav>
+  </section>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel" role="tabpanel"></div>
+
+  <footer class="credit"><div><b>Created by Mesandu Methmal</b><br><span>Resources &amp; tutes: Shehan Bandara · ශෙහාන් බණ්ඩාර</span></div><span>© 2026 Mesandu Methmal &amp; Shehan Bandara. All rights reserved.</span></footer>
+</main>
+
+<script>
+/* ---------- DATA ---------- */
+const BOOK=[
+ {
+  "id": "ch1",
+  "grade": "GRADE – 11 – 01",
+  "title": "කාර්මික විප්ලවය",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "හැඳින්වීම",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "කාර්මික විප්ලවය යනු කුමක්ද?",
+      "a": [
+       "මිනිස් හා සත්ත්ව ශ්‍රමය වෙනුවට යන්ත්‍ර යොදා භාණ්ඩ නිෂ්පාදනය කිරීම"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "එය ආරම්භ වූයේ කවදා, කොහේද?",
+      "a": [
+       "18 වන සියවසේ",
+       "බ්‍රිතාන්‍යයේ"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "ආරම්භ වූ ප්‍රධාන කර්මාන්ත තුන",
+      "a": [
+       "රෙදිපිළි",
+       "යකඩ හා වානේ",
+       "ගල් අඟුරු"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "බ්‍රිතාන්‍යයේ ආරම්භ වීමට හේතු",
+      "a": [
+       "ධනවතුන් පිරිසක් බිහිවීම",
+       "ජනගහන වර්ධනය",
+       "අමුද්‍රව්‍ය හා වෙළඳපොළ",
+       "ඉඩම් කොටු කිරීම",
+       "බැංකු හා මූල්‍ය ආයතන",
+       "දේශපාලන ස්ථාවරත්වය"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "නව නිපැයුම්",
+    "items": [
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "දිවෙන නඩාව නිපදවූයේ?",
+      "a": [
+       "ජෝන් කේ"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 6,
+      "q": "ස්පිනිං ජෙනිය නිපදවූයේ?",
+      "a": [
+       "ජේම්ස් හාග්‍රීව්ස්"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 7,
+      "q": "ජල රාමුව නිපදවූයේ?",
+      "a": [
+       "රිචඩ් ආක්රයිට්"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 8,
+      "q": "මියුල් යන්ත්‍රය නිපදවූයේ?",
+      "a": [
+       "සැමුවෙල් ක්‍රොම්ප්ටන්"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 9,
+      "q": "වාෂ්ප එන්ජිම සමඟ සම්බන්ධ දෙදෙනා",
+      "a": [
+       "තෝමස් නිව්කොමන්",
+       "ජේම්ස් වොට්"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 10,
+      "q": "ආරක්ෂක ලාම්පුව නිපදවූයේ?",
+      "a": [
+       "හම්ෆ්‍රි ඩේවි"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 11,
+      "q": "ප්‍රවාහන හා සන්නිවේදන නිපැයුම්",
+      "a": [
+       "දුම්රිය – ජෝර්ජ් ස්ටීවන්සන්",
+       "දුම් නැව – ෆුල්ටන්",
+       "ගුවන් යානය – රයිට් සහෝදරයන්",
+       "දුරකථනය – බෙල්",
+       "ගුවන්විදුලිය – මාකෝනි",
+       "රූපවාහිනිය – බෙයාඩ්"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "ප්‍රතිඵල",
+    "items": [
+     {
+      "t": "qa",
+      "n": 12,
+      "q": "කාර්මික විප්ලවයේ ප්‍රතිඵල",
+      "a": [
+       "ධනපති හා නිර්ධන පන්ති",
+       "නව අධිරාජ්‍යවාදය",
+       "නාගරීකරණය",
+       "පරිසර දූෂණය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 13,
+      "q": "ලංකාවට ඇති වූ බලපෑම්",
+      "a": [
+       "වතුවගාවට යන්ත්‍ර",
+       "මහාමාර්ග හා දුම්රිය",
+       "1857 තැපැල් මුද්දර",
+       "1858 ටෙලිග්‍රාෆ්"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "කාර්මික විප්ලවය ආරම්භ වූ රට?",
+      "o": [
+       "බ්‍රිතාන්‍යය",
+       "ප්‍රංශය",
+       "ජර්මනිය",
+       "ඇමරිකාව"
+      ],
+      "c": 0
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "ස්පිනිං ජෙනිය නිපදවූයේ?",
+      "o": [
+       "ජෝන් කේ",
+       "ජේම්ස් හාග්‍රීව්ස්",
+       "ජේම්ස් වොට්",
+       "රිචඩ් ආක්රයිට්"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "දිවෙන නඩාව නිපදවූයේ?",
+      "o": [
+       "ජෝන් කේ",
+       "ඩාබි",
+       "කාට්රයිට්",
+       "ක්‍රොම්ප්ටන්"
+      ],
+      "c": 0
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "ආරක්ෂක ලාම්පුව නිපදවූයේ?",
+      "o": [
+       "මෝස්",
+       "ෆුල්ටන්",
+       "හම්ෆ්‍රි ඩේවි",
+       "බෙසමර්"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "දුම්රිය එන්ජිම සමඟ සම්බන්ධ නම?",
+      "o": [
+       "මැකැඩම්",
+       "බෙල්",
+       "ජෝර්ජ් ස්ටීවන්සන්",
+       "මාකෝනි"
+      ],
+      "c": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch2",
+  "grade": "GRADE – 11 – 02",
+  "title": "ලංකාවේ බ්‍රිතාන්‍ය බලය පිහිටුවීම",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "බලය අල්ලා ගැනීම",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "බ්‍රිතාන්‍යයන් ලංකාවට අවධානය යොමු කිරීමට හේතු",
+      "a": [
+       "ත්‍රිකුණාමල වරායේ වැදගත්කම",
+       "ඉන්දියාවේ ආරක්ෂාව"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "1796–1798 පාලනය කළේ කවුද?",
+      "a": [
+       "පෙරදිග ඉන්දියා වෙළඳ සමාගම"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "ද්විත්ව පාලනය පැවති කාලය",
+      "a": [
+       "1798–1802"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "ලංකාව කිරීට යටත් විජිතයක් වූ වර්ෂය",
+      "a": [
+       "1802"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "උඩරට ගිවිසුම හා සටන්",
+    "items": [
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "උඩරට ගිවිසුම අත්සන් කළ දිනය",
+      "a": [
+       "1815 මාර්තු 2"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 6,
+      "q": "ගිවිසුමේ ප්‍රධාන වගන්ති",
+      "a": [
+       "රජුගේ රාජ අයිතිය අහෝසිය",
+       "රදළ වරප්‍රසාද සුරැකීම",
+       "බුද්ධාගම ආරක්ෂා කිරීම"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 7,
+      "q": "1818 සටනේ නායකයෝ",
+      "a": [
+       "කැප්පෙටිපොළ",
+       "මඩුගල්ලේ",
+       "පිළිමතලව්වේ"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 8,
+      "q": "1848 සටනේ නායකයෝ",
+      "a": [
+       "වීර පුරන් අප්පු",
+       "ගොංගාලේගොඩ බණ්ඩා",
+       "කුඩාපොල හිමි"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 9,
+      "q": "1848 සටනේ හේතු",
+      "a": [
+       "කෝල්බෲක් ප්‍රතිසංස්කරණ",
+       "ඉඩම් ප්‍රතිපත්තිය",
+       "නව බදු"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "උඩරට ගිවිසුම අත්සන් කළ වර්ෂය?",
+      "o": [
+       "1818",
+       "1796",
+       "1802",
+       "1815"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "ලංකාව බ්‍රිතාන්‍ය කිරීට යටත් විජිතයක් වූයේ?",
+      "o": [
+       "1796",
+       "1802",
+       "1798",
+       "1815"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "ද්විත්ව පාලනය පැවති කාලය?",
+      "o": [
+       "1796–1798",
+       "1815–1818",
+       "1802–1815",
+       "1798–1802"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "1848 සටනේ නායකයෙක්?",
+      "o": [
+       "කැප්පෙටිපොළ",
+       "ජෝන් ඩොයිලි",
+       "ධර්මපාල",
+       "වීර පුරන් අප්පු"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "1848 සටන කාලයේ ආණ්ඩුකාරවරයා?",
+      "o": [
+       "බාන්ස්",
+       "ටොරින්ටන්",
+       "බ්‍රවුන්රිග්",
+       "ෆෙඩ්රික් නෝත්"
+      ],
+      "c": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch3",
+  "grade": "GRADE – 11 – 03",
+  "title": "ආගමික පුනරුදය",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "බෞද්ධ පුනරුදය",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "මිෂනාරිවරු ආගම පැතිරවීමට යොදාගත් ක්‍රම",
+      "a": [
+       "ලේඛන",
+       "දේශන",
+       "අධ්‍යාපනය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "විද්‍යෝදය පිරිවෙන ආරම්භ කළේ?",
+      "a": [
+       "හික්කඩුවේ සුමංගල හිමි"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "විද්‍යාලංකාර පිරිවෙන ආරම්භ කළේ?",
+      "a": [
+       "රත්මලානේ ධම්මාලෝක හිමි"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "පංච මහා වාද",
+      "a": [
+       "බද්දේගම",
+       "වරාගොඩ",
+       "උදන්විට",
+       "ගම්පොළ",
+       "පානදුර (1873)"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "බෞද්ධ පාසල්",
+      "a": [
+       "ආනන්ද – කොළඹ",
+       "ධර්මරාජ – මහනුවර",
+       "මහින්ද – ගාල්ල",
+       "විජය – මාතලේ"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "හින්දු හා ඉස්ලාම් පුනරුද",
+    "items": [
+     {
+      "t": "qa",
+      "n": 6,
+      "q": "හින්දු පුනරුදයේ නායකයා",
+      "a": [
+       "ආරුමුග නාවලර්"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 7,
+      "q": "ඉස්ලාම් පුනරුදයේ නායකයෝ",
+      "a": [
+       "එම්.සී. සිද්ධිලෙබ්බේ",
+       "ටී.බී. ජයා"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "පානදුරා වාදය පැවති වර්ෂය?",
+      "o": [
+       "1873",
+       "1833",
+       "1849",
+       "1915"
+      ],
+      "c": 0
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "විද්‍යෝදය පිරිවෙන ආරම්භ කළේ?",
+      "o": [
+       "මිගෙට්ටුවත්තේ ගුණානන්ද හිමි",
+       "හික්කඩුවේ සුමංගල හිමි",
+       "වලානේ සිද්ධාර්ථ හිමි",
+       "රත්මලානේ ධම්මාලෝක හිමි"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "හින්දු පුනරුදයේ ප්‍රධානියා?",
+      "o": [
+       "රාමනාදන්",
+       "ආරුමුග නාවලර්",
+       "සිද්ධිලෙබ්බේ",
+       "ටී.බී. ජයා"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "'මුස්ලිම් නේසන්' පුවත්පත ආරම්භ කළේ?",
+      "o": [
+       "පියදාස සිරිසේන",
+       "නාවලර්",
+       "ටී.බී. ජයා",
+       "සිද්ධිලෙබ්බේ"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "ධර්මරාජ විද්‍යාලය පිහිටි නගරය?",
+      "o": [
+       "ගාල්ල",
+       "මහනුවර",
+       "මාතලේ",
+       "කොළඹ"
+      ],
+      "c": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch4",
+  "grade": "GRADE – 11 – 04",
+  "title": "බ්‍රිතාන්‍යයන් යටතේ දේශපාලනය",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "ප්‍රතිසංස්කරණ",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "කෝල්බෲක් ප්‍රතිසංස්කරණවල ලක්ෂණ (1833)",
+      "a": [
+       "ව්‍යවස්ථාදායක හා විධායක සභා",
+       "පළාත් 5",
+       "රාජකාරි අහෝසිය",
+       "වෙළඳ ඒකාධිකාරය අහෝසිය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "1910 කෲ–මැකලම් සභාවේ සාමාජිකයින්",
+      "a": [
+       "මුළු 21",
+       "නිල 11",
+       "නිල නොවන 10"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "1920 මැනිං සභාවේ සාමාජිකයින්",
+      "a": [
+       "මුළු 37",
+       "නිල 14",
+       "නිල නොවන 23"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "ඩොනමෝර් ක්‍රමයේ ලක්ෂණ (1931)",
+      "a": [
+       "රාජ්‍ය මන්ත්‍රණ සභාව 61",
+       "සර්වජන ඡන්ද බලය",
+       "විධායක කාරක සභා 7"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "ලංකා ජාතික සංගමයේ පළමු සභාපති",
+      "a": [
+       "පොන්නම්බලම් අරුණාචලම්"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "කෝල්බෲක් ප්‍රතිසංස්කරණ වර්ෂය?",
+      "o": [
+       "1910",
+       "1833",
+       "1815",
+       "1848"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "සර්වජන ඡන්ද බලය ලැබුණේ?",
+      "o": [
+       "සෝල්බරි",
+       "කෝල්බෲක්",
+       "ඩොනමෝර්",
+       "කෲ–මැකලම්"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "පළමු තේරීපත් ලාංකිකයා (1910 ක්‍රමය)?",
+      "o": [
+       "ඩී.එස්. සේනානායක",
+       "ඩී.බී. ජයතිලක",
+       "පොන්නම්බලම් අරුණාචලම්",
+       "පොන්නම්බලම් රාමනාදන්"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "ලංකා ජාතික සංගමයේ පළමු සභාපති?",
+      "o": [
+       "ගුණසිංහ",
+       "පොන්නම්බලම් අරුණාචලම්",
+       "රාමනාදන්",
+       "එෆ්.ආර්. සේනානායක"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "රාජ්‍ය මන්ත්‍රණ සභාවේ මුළු සාමාජිකයින්?",
+      "o": [
+       "49",
+       "101",
+       "37",
+       "61"
+      ],
+      "c": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch5",
+  "grade": "GRADE – 11 – 05",
+  "title": "බ්‍රිතාන්‍යයන් යටතේ ආර්ථිකය හා සමාජය",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "වැවිලි වගා",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "කෝපි වගාව පිරිහුණු හේතුව",
+      "a": [
+       "කොළ රෝගය (හේමිලියා වැස්ටට්‍රික්ස්)"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "තේ වගාවේ පුරෝගාමියා",
+      "a": [
+       "ජේම්ස් ටේලර්"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "පර්යේෂණායතන",
+      "a": [
+       "තේ – තලවකැලේ",
+       "රබර් – අගලවත්ත",
+       "පොල් – ලුණුවිල"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "සමාජ වෙනස්කම්",
+    "items": [
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "බිහිවූ නව සමාජ පන්ති",
+      "a": [
+       "මධ්‍යම පන්තිය",
+       "වතු කම්කරු",
+       "නාගරික කම්කරු"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "හිතකර බලපෑම්",
+      "a": [
+       "ඉංග්‍රීසි දැනුම",
+       "ප්‍රවාහන දියුණුව",
+       "පාර්ලිමේන්තු ක්‍රමය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 6,
+      "q": "අහිතකර බලපෑම්",
+      "a": [
+       "සංස්කෘතිය පිරිහීම",
+       "මත්පැන් ව්‍යාප්තිය",
+       "ඉඩම් අහිමිවීම"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "කෝපි වගාව විනාශ කළේ?",
+      "o": [
+       "කුරුමිණියා",
+       "නියඟය",
+       "කොළ රෝගයක්",
+       "ගංවතුර"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "තේ වගාවේ පුරෝගාමියා?",
+      "o": [
+       "ජේම්ස් ටේලර්",
+       "කැමරන්",
+       "එඩ්වඩ් බාන්ස්",
+       "වික්හැම්"
+      ],
+      "c": 0
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "රබර් පර්යේෂණායතනය පිහිටියේ?",
+      "o": [
+       "තලවකැලේ",
+       "ලුණුවිල",
+       "අගලවත්ත",
+       "ගන්නෝරුව"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "පොල් පර්යේෂණායතනය පිහිටියේ?",
+      "o": [
+       "මාතලේ",
+       "ලුණුවිල",
+       "අගලවත්ත",
+       "තලවකැලේ"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "නාගරික කම්කරු නායකයා?",
+      "o": [
+       "කන්නන්ගර",
+       "ඒ.ඊ. ගුණසිංහ",
+       "නටේස අයියර්",
+       "ධර්මපාල"
+      ],
+      "c": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch6",
+  "grade": "GRADE – 11 – 06",
+  "title": "නිදහස ලැබීම හා සංවර්ධනය",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "නිදහස හා ව්‍යවස්ථා",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "ලංකාවට නිදහස ලැබුණු දිනය",
+      "a": [
+       "1948 පෙබරවාරි 4"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "දේශපාලන පක්ෂ",
+      "a": [
+       "ලංකා සමසමාජ – 1935",
+       "එක්සත් ජාතික – 1946",
+       "ශ්‍රී ලංකා නිදහස් – 1951"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "ලංකාව ජනරජයක් වූ දිනය",
+      "a": [
+       "1972 මැයි 22"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "1978 ව්‍යවස්ථාවේ ලක්ෂණ",
+      "a": [
+       "විධායක ජනාධිපති",
+       "මන්ත්‍රී 225",
+       "සමානුපාතික නියෝජනය"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "සංවර්ධනය",
+    "items": [
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "පළමු බහුකාර්ය යෝජනා ක්‍රමය",
+      "a": [
+       "ගල්ඔය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 6,
+      "q": "මහවැලි ජලාශ හා ආධාර",
+      "a": [
+       "කොත්මලේ – ස්වීඩන",
+       "වික්ටෝරියා – බ්‍රිතාන්‍ය",
+       "රන්දෙණිගල – බටහිර ජර්මනිය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 7,
+      "q": "නිදහස් අධ්‍යාපනයේ පියා",
+      "a": [
+       "සී.ඩබ්ලිව්.ඩබ්ලිව්. කන්නන්ගර"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "ලංකාවට නිදහස ලැබුණු දිනය?",
+      "o": [
+       "1947 පෙබරවාරි 4",
+       "1972 මැයි 22",
+       "1948 පෙබරවාරි 4",
+       "1948 මැයි 22"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "එක්සත් ජාතික පක්ෂය පිහිටුවූ වර්ෂය?",
+      "o": [
+       "1956",
+       "1946",
+       "1951",
+       "1935"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "ලංකාව ජනරජයක් වූ වර්ෂය?",
+      "o": [
+       "1956",
+       "1948",
+       "1978",
+       "1972"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "නිදහස් අධ්‍යාපනයේ පියා?",
+      "o": [
+       "ඩී.එස්. සේනානායක",
+       "බණ්ඩාරනායක",
+       "කන්නන්ගර",
+       "ජයවර්ධන"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "පළමු බහුකාර්ය යෝජනා ක්‍රමය?",
+      "o": [
+       "මහවැලිය",
+       "ගල්ඔය",
+       "වලවේ",
+       "කන්තලේ"
+      ],
+      "c": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch7",
+  "grade": "GRADE – 11 – 07",
+  "title": "ලෝකයේ කැපීපෙනෙන විප්ලව",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "ඇමරිකානු නිදහස් සටන",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "සටන් පාඨය",
+      "a": [
+       "නියෝජනයක් නැතිව බදු නැත"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "වැදගත් වර්ෂ",
+      "a": [
+       "1776 නිදහස් ප්‍රකාශය",
+       "1783 පැරිස් ගිවිසුම"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "පළමු ජනාධිපති",
+      "a": [
+       "ජෝර්ජ් වොෂින්ටන්"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "ප්‍රංශ විප්ලවය",
+    "items": [
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "සටන් පාඨය",
+      "a": [
+       "නිදහස",
+       "සමානතාව",
+       "සහෝදරත්වය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "දාර්ශනිකයෝ",
+      "a": [
+       "මොන්ටෙස්කියු",
+       "රූසෝ",
+       "වෝල්ටෙයාර්"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 6,
+      "q": "විප්ලවයට හේතු",
+      "a": [
+       "රජුගේ අසීමිත බලය",
+       "පන්ති සමාජය",
+       "අසාධාරණ බදු",
+       "යුද වියදම්"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "රුසියානු විප්ලවය",
+    "items": [
+     {
+      "t": "qa",
+      "n": 7,
+      "q": "සටන් පාඨය",
+      "a": [
+       "සාමය",
+       "ඉඩම්",
+       "ආහාර"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 8,
+      "q": "ඔක්තෝබර් විප්ලවයේ නායකයා",
+      "a": [
+       "ලෙනින්"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "බොස්ටන් තේ සාදයේදී මුහුදට දැමූ තේ පෙට්ටි?",
+      "o": [
+       "342",
+       "42",
+       "13",
+       "175"
+      ],
+      "c": 0
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "ඇමරිකානු නිදහස් ප්‍රකාශය?",
+      "o": [
+       "1492",
+       "1789",
+       "1783",
+       "1776"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "බැස්ටිල් පහරදීම සිදු වූ දිනය?",
+      "o": [
+       "1789 මැයි 5",
+       "1917 ඔක්තෝබර්",
+       "1789 ජූලි 14",
+       "1776 ජූලි 4"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "'සමාජ සම්මුතිය' අදහස සමඟ සම්බන්ධ?",
+      "o": [
+       "වෝල්ටෙයාර්",
+       "ලෙනින්",
+       "රූසෝ",
+       "මොන්ටෙස්කියු"
+      ],
+      "c": 2
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "1917 ඔක්තෝබර් විප්ලවයේ නායකයා?",
+      "o": [
+       "දෙවන නිකලස් සාර්",
+       "ලෙනින්",
+       "කාල් මාක්ස්",
+       "ස්ටාලින්"
+      ],
+      "c": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch8",
+  "grade": "GRADE – 11 – 08",
+  "title": "ලෝක යුද්ධ",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "පළමු ලෝක යුද්ධය",
+    "items": [
+     {
+      "t": "qa",
+      "n": 1,
+      "q": "පැවති කාලය",
+      "a": [
+       "1914–1918"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 2,
+      "q": "හේතු",
+      "a": [
+       "යටත් විජිත තරගය",
+       "අවි තරගය",
+       "ජාතිකවාදය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 3,
+      "q": "ආසන්න හේතුව",
+      "a": [
+       "ෆර්ඩිනන්ඩ් කුමරු ඝාතනය"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "දෙවන ලෝක යුද්ධය",
+    "items": [
+     {
+      "t": "qa",
+      "n": 4,
+      "q": "ආසන්න හේතුව",
+      "a": [
+       "ජර්මනිය පෝලන්තය ආක්‍රමණය (1939)"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 5,
+      "q": "අක්ෂ බලවතුන්",
+      "a": [
+       "ජර්මනිය",
+       "ඉතාලිය",
+       "ජපානය"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 6,
+      "q": "පරමාණු බෝම්බ හෙළූ නගර",
+      "a": [
+       "හිරෝෂිමා – අගෝස්තු 6",
+       "නාගසාකි – අගෝස්තු 9"
+      ]
+     },
+     {
+      "t": "qa",
+      "n": 7,
+      "q": "එක්සත් ජාතීන්ගේ ආරක්ෂක මණ්ඩලයේ ස්ථිර සාමාජිකයෝ",
+      "a": [
+       "ඇමරිකාව",
+       "රුසියාව",
+       "බ්‍රිතාන්‍යය",
+       "ප්‍රංශය",
+       "චීනය"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mcq",
+    "title": "බහුවරණ ප්‍රශ්න",
+    "mcq": 1,
+    "items": [
+     {
+      "t": "mcq",
+      "n": 1,
+      "q": "පළමු ලෝක යුද්ධය පැවති කාලය?",
+      "o": [
+       "1939–1945",
+       "1904–1905",
+       "1919–1920",
+       "1914–1918"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 2,
+      "q": "ජාතීන්ගේ සංගමය බිහි වූයේ?",
+      "o": [
+       "1945",
+       "1920",
+       "1914",
+       "1919"
+      ],
+      "c": 1
+     },
+     {
+      "t": "mcq",
+      "n": 3,
+      "q": "දෙවන ලෝක යුද්ධයේ ආසන්න හේතුව?",
+      "o": [
+       "ජර්මනිය පෝලන්තය ආක්‍රමණය",
+       "වර්සේල්ස් ගිවිසුම",
+       "සැරයේවෝ ඝාතනය",
+       "පර්ල් වරාය ප්‍රහාරය"
+      ],
+      "c": 0
+     },
+     {
+      "t": "mcq",
+      "n": 4,
+      "q": "හිරෝෂිමා නගරයට බෝම්බය හෙළූ දිනය?",
+      "o": [
+       "1945 අගෝස්තු 9",
+       "1939 සැප්තැම්බර් 1",
+       "1941 දෙසැම්බර් 7",
+       "1945 අගෝස්තු 6"
+      ],
+      "c": 3
+     },
+     {
+      "t": "mcq",
+      "n": 5,
+      "q": "ආරක්ෂක මණ්ඩලයේ ස්ථිර සාමාජිකයින්?",
+      "o": [
+       "54",
+       "5",
+       "15",
+       "10"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "id": "tl",
+    "title": "කාල රේඛාව (පාඩම් සියල්ලම)",
+    "items": [
+     {
+      "t": "timeline",
+      "q": "වර්ෂ පිළිවෙළට",
+      "rows": [
+       [
+        "1492",
+        "කොලොම්බස් ඇමරිකාවට"
+       ],
+       [
+        "1776",
+        "ඇමරිකානු නිදහස් ප්‍රකාශය"
+       ],
+       [
+        "1783",
+        "පැරිස් ගිවිසුම – ඇමරිකා නිදහස"
+       ],
+       [
+        "1789",
+        "ප්‍රංශ විප්ලවය"
+       ],
+       [
+        "1796",
+        "බ්‍රිතාන්‍යයන් ලන්දේසි ප්‍රදේශ අල්ලයි"
+       ],
+       [
+        "1802",
+        "ලංකාව කිරීට යටත් විජිතයක්"
+       ],
+       [
+        "1815",
+        "උඩරට ගිවිසුම"
+       ],
+       [
+        "1818",
+        "පළමු මහා නිදහස් සටන"
+       ],
+       [
+        "1833",
+        "කෝල්බෲක් ප්‍රතිසංස්කරණ"
+       ],
+       [
+        "1848",
+        "නිදහස් සටන"
+       ],
+       [
+        "1873",
+        "පානදුරා වාදය"
+       ],
+       [
+        "1910",
+        "කෲ–මැකලම් ප්‍රතිසංස්කරණ"
+       ],
+       [
+        "1914–18",
+        "පළමු ලෝක යුද්ධය"
+       ],
+       [
+        "1917",
+        "රුසියානු විප්ලවය"
+       ],
+       [
+        "1919",
+        "වර්සේල්ස් ගිවිසුම · ලංකා ජාතික සංගමය"
+       ],
+       [
+        "1920",
+        "ජාතීන්ගේ සංගමය · මැනිං ප්‍රතිසංස්කරණ"
+       ],
+       [
+        "1924",
+        "මැනිං–ඩෙවන්ෂයර්"
+       ],
+       [
+        "1931",
+        "ඩොනමෝර් – සර්වජන ඡන්ද බලය"
+       ],
+       [
+        "1939–45",
+        "දෙවන ලෝක යුද්ධය"
+       ],
+       [
+        "1946",
+        "එක්සත් ජාතික පක්ෂය"
+       ],
+       [
+        "1948",
+        "ලංකාවට නිදහස"
+       ],
+       [
+        "1951",
+        "ශ්‍රී ලංකා නිදහස් පක්ෂය"
+       ],
+       [
+        "1956",
+        "මහජන එක්සත් පෙරමුණ ජය"
+       ],
+       [
+        "1972",
+        "ශ්‍රී ලංකා ජනරජය"
+       ],
+       [
+        "1978",
+        "විධායක ජනාධිපති ක්‍රමය"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const countQ=ch=>ch.sections.reduce((n,s)=>n+s.items.filter(i=>['qa','mcq'].includes(i.t)&&(i.q||i.parts)).length,0);
+
+function tipHtml(tip,label){return tip?`<div class="tip"><span class="tag">${label||'කෙටි ක්‍රමය'}</span><span class="exp">${esc(tip)}</span></div>`:''}
+function badge(i){return `<span class="no">${esc(i.n!==undefined?i.n:(i.lab||'•'))}</span>`}
+
+function renderItem(i){
+  switch(i.t){
+    case 'qa':{
+      const long=i.a.some(x=>x.length>30);
+      const list=`<ul class="${long?'lines':'chips'}">${i.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+      return `<article class="card qa"><div class="q">${badge(i)}<h4>${esc(i.q)}</h4></div>
+        <button class="rev" type="button">පිළිතුර බලන්න</button>
+        <div class="ans">${list}${tipHtml(i.tip)}${i.note?`<div class="note">${esc(i.note)}</div>`:''}</div></article>`;
+    }
+    case 'tbl':{
+      const cell=c=>{
+        const ans=c.startsWith('~'); let txt=ans?c.slice(1):c; let note='';
+        if(txt.includes('|')){[txt,note]=txt.split('|')}
+        if(ans&&txt.includes(' · ')){return `<span class="multi">${txt.split(' · ').map(p=>`<button class="cellbtn" type="button">${esc(p)}</button>`).join('')}</span>`}
+        const inner=esc(txt)+(note?`<span class="cellnote">${esc(note)}</span>`:'');
+        return ans?`<button class="cellbtn" type="button">${inner}</button>`:inner;
+      };
+      const head=i.head?`<thead><tr>${i.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>`:'';
+      const body=i.rows.map(r=>`<tr>${r.map((c,j)=>`<td data-label="${esc(i.head?i.head[j]:'')}">${cell(c)}</td>`).join('')}</tr>`).join('');
+      const top=i.q?`<div class="tools-row"><div class="q" style="display:flex;gap:12px;align-items:flex-start;flex:1 1 240px;min-width:0">${(i.n!==undefined||i.lab)?badge(i):''}<p class="qt">${esc(i.q)}</p></div><button class="mini" type="button" data-showall>පිළිතුරු පෙන්වන්න</button></div>`:`<div class="tools-row"><span></span><button class="mini" type="button" data-showall>පිළිතුරු පෙන්වන්න</button></div>`;
+      return `<article class="card tblcard">${top}<div class="tblwrap"><table>${head}<tbody>${body}</tbody></table></div>${tipHtml(i.tip)}</article>`;
+    }
+    case 'mcq':{
+      const extra=i.extra?`<div class="extra">${i.extra.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:'';
+      return `<article class="card mcq" data-c="${i.c}"><div class="q">${badge(i)}<h4>${esc(i.q)}</h4></div>${extra}
+        <div class="opts">${i.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><i>${k+1}</i><span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="fb"><span class="verdict" aria-live="polite"></span>${tipHtml(i.tip,'මතක තබාගන්න')}</div></article>`;
+    }
+    case 'essay':
+      return `<article class="card essay"><div class="q">${badge(i)}<h4>රචනා ප්‍රශ්නය</h4></div><ol>${i.parts.map((p,k)=>{const o=typeof p==='string'?{t:p}:p;return `<li><b>${['I','II','III','IV','V'][k]}</b><span>${esc(o.t)}${o.sub?`<ol class="sl">${o.sub.map((x,j)=>`<li><b>${'ABCD'[j]}</b><span>${esc(x)}</span></li>`).join('')}</ol>`:''}${o.foot?`<em class="ft">${esc(o.foot)}</em>`:''}</span></li>`}).join('')}</ol></article>`;
+    case 'info':
+      return `<div class="info"><h4>${esc(i.title)}</h4><ul>${i.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${i.foot?`<p style="margin-top:8px;font-weight:600">${esc(i.foot)}</p>`:''}</div>`;
+    case 'phase':
+      return `<div class="phase"><h4>${esc(i.title)}</h4>${i.sub?`<p>${esc(i.sub)}</p>`:''}</div>`;
+    case 'sub':
+      return `<h4 class="sub">${esc(i.title)}</h4>`;
+    case 'bars':{
+      const rows=i.rows.map(r=>`<div class="bar-row"><span class="n">${esc(r[0])}</span><div class="track"><div class="fill" style="width:${Math.max(r[1]/i.max*100,4).toFixed(1)}%"></div></div><span class="v">${r[1].toLocaleString('en-US').replace(/,/g,' ')}</span></div>`).join('');
+      return `<article class="card"><div class="q" style="display:flex;gap:12px"><span class="no" style="flex:none;min-width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--brand);font-weight:700">•</span><h4 style="margin:0;font-weight:500">${esc(i.q)}</h4></div><div class="bars">${rows}</div><p class="cap">${esc(i.cap||'')}</p></article>`;
+    }
+    case 'timeline':
+      return `<article class="card"><h4 style="margin:0;font-weight:500">${esc(i.q)}</h4><ul class="tl">${i.rows.map(r=>`<li><span class="y">${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('')}</ul></article>`;
+  }
+  return '';
+}
+
+function renderChapter(ch){
+  const nav=ch.sections.map(s=>`<a href="#" data-go="${ch.id}-${s.id}">${esc(s.title)}</a>`).join('');
+  const secs=ch.sections.map(s=>{
+    const n=s.mcq?s.items.length:0;
+    return `<section class="sec" id="${ch.id}-${s.id}"><h3>${esc(s.title)}${s.mcq?`<span class="score" data-score="${n}">ලකුණු 0 / ${n}</span><span class="meter"><i></i></span>`:''}</h3><div class="stack">${s.items.map(renderItem).join('')}</div></section>`;
+  }).join('');
+  const soon=ch.soon?`<div class="soon-card">මෙම පරිච්ඡේදයේ ඉතිරි කොටස් ඉක්මනින් එකතු වේ.</div>`:'';
+  return `<div class="chead"><span class="grade">${esc(ch.grade)}</span><span class="ctag">Resources: Shehan Bandara · Created by Mesandu Methmal</span><h2>${esc(ch.title)}</h2></div><div class="chips-nav">${nav}</div>${secs}${soon}`;
+}
+
+/* index + tabs */
+$('#idx').innerHTML=BOOK.map((c,k)=>`<a href="#${c.id}" data-ch="${c.id}"><span class="g">${String(k+1).padStart(2,'0')}</span><span class="t">${esc(c.title)}</span><span class="c">${countQ(c)} ප්‍රශ්න${c.soon?' · තවත් එනවා':''}</span></a>`).join('');
+$('#tabs').innerHTML=BOOK.map((c,k)=>`<button class="tab" role="tab" type="button" data-ch="${c.id}">පාඩම ${k+1}</button>`).join('');
+
+function show(id){
+  const ch=BOOK.find(c=>c.id===id)||BOOK[0];
+  $('#panel').innerHTML=renderChapter(ch);
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.ch===ch.id));
+}
+function route(){const h=location.hash.slice(1);show(BOOK.some(c=>c.id===h)?h:'ch1')}
+window.addEventListener('hashchange',()=>{route();const t=$('#tabs');if(BOOK.some(c=>c.id===location.hash.slice(1)))t.scrollIntoView({block:'start'})});
+route();
+
+/* interactions */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const tab=t.closest('.tab'); if(tab){location.hash=tab.dataset.ch;return}
+  const go=t.closest('[data-go]'); if(go){e.preventDefault();document.getElementById(go.dataset.go).scrollIntoView();return}
+  const rev=t.closest('.rev'); if(rev){rev.closest('.qa').classList.add('open');return}
+  const cb=t.closest('.cellbtn'); if(cb){cb.classList.toggle('on');return}
+  const sa=t.closest('[data-showall]'); if(sa){const c=sa.closest('.card');const on=!c.classList.contains('open');c.classList.toggle('open',on);sa.textContent=on?'පිළිතුරු සඟවන්න':'පිළිතුරු පෙන්වන්න';return}
+  const opt=t.closest('.opt');
+  if(opt){
+    const card=opt.closest('.mcq'); if(card.classList.contains('done'))return;
+    card.classList.add('done');
+    const c=+card.dataset.c,k=+opt.dataset.k;
+    card.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.k===c)o.classList.add('right')});
+    const vd=card.querySelector('.verdict');
+    if(k!==c){opt.classList.add('wrong');vd.textContent='වැරදියි. නිවැරදි පිළිතුර කොළ පාටින් පෙන්වා ඇත.';vd.className='verdict no'}
+    else{card.dataset.ok='1';vd.textContent='නිවැරදියි!';vd.className='verdict ok'}
+    const sec=card.closest('.sec');
+    const ok=sec.querySelectorAll('.mcq[data-ok="1"]').length;
+    const sc=sec.querySelector('.score'); sc.textContent=`ලකුණු ${ok} / ${sc.dataset.score}`;
+    sc.nextElementSibling.firstElementChild.style.width=(ok/+sc.dataset.score*100)+'%';
+  }
+});
+const allBtn=$('#allBtn');
+allBtn.addEventListener('click',()=>{
+  const on=!document.body.classList.contains('all');
+  document.body.classList.toggle('all',on);
+  allBtn.setAttribute('aria-pressed',on);
+  allBtn.textContent=on?'පිළිතුරු සඟවන්න':'සියලු පිළිතුරු පෙන්වන්න';
+});
+$('#themeBtn').addEventListener('click',()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+});
+
+</script>
+</body>
+</html>
